@@ -201,3 +201,57 @@ Abena Owusu made 15000.00 in sales
 * **why each employee prints the correct role even though the array type is `Employee[]`:**
   In Java, a parent-class reference variable (like `Employee e`) can hold a reference to any child-class object (`Intern`, `HourlyEmployee`, or `CommissionEmployee`), which is known as **upcasting**. While the **reference type** (`Employee`) tells the compiler which method are legal to call, Java uses **dynamic method dispatch** at runtime to look up the actual object's class in memory (`e.g., HourlyEmployee`) and execute its overridden `getRole()` method rather than the parent `Employee` version.
 
+
+### ABSTRACTION 
+
+#### HOW TO RUN 
+```console
+javac Notification.java EmailNotification.java PushNotification.java SmsNotification.java Schedulable.java NotificationService.java NotificationTest.java
+
+java NotifcationTest
+```
+
+#### OUTPUT
+```console
+--- SENDING NOTIFICATIONS ---                          
+SMS                                                    
+ 0244123455  
+ [Your class starts at 10 AM.] 
+ 0.05
+SMS 
+ 0501234567 
+ [This is a long SMS message des...] 
+ 0.10
+Email 
+ student@ug.edu.gh 
+ [Your assignment submission was...] 
+ 0.00
+Push 
+ tok_abcdef123456 
+ [New lecture notes uploaded.] 
+ 0.00
+Invalid Recipient
+Total Cost: GHS 0.15
+
+ --- SCHEDULING NOTIFICATIONS ---
+SMS scheduled for 0244123455 at 2026-12-25 09:00
+SMS scheduled for 0501234567 at 2026-12-25 09:00
+Email scheduled for student@ug.edu.gh at 2026-12-25 09:00
+```
+
+#### ERROR MESSAGE OF ATTEMPTED CREATION OF OBJECT FOR ABSTRACT CLASS 
+
+* **Trying `new Notification(...)` in `main` (Compiler Error):**
+  When attempting to instantiate `Notification` directly in `NotificationTest.main` (e.g., `new Notification("0244123455", "Test");`), the Java compiler produces the following error:
+
+  ```console
+  NotificationTest.java:29: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("02232432", "Test");
+                         ^
+  1 error
+  ```
+
+* **Compiler Error Explanation:**
+  `Notification` is declared with the `abstract` keyword and contains unimplemented abstract methods (`getChannel()`, `isValidRecipient()`, and `getCost()`). Because an incomplete blueprint rather than a concrete type, Java prevents creating objects directly from it using `new`. Only subclasses that implement all abstract methods (such as `SmsNotification`, `EmailNotification`, and `PushNotification`) can be instantiated.
+
+**Note:** AI assistance was used to help troubleshoot syntax/logic errors, verify OOP concepts, and structure this `README.md`.
